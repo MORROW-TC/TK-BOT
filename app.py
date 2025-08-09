@@ -9,7 +9,7 @@ OPENAI_API_KEY = "sk-...vT4A"
 NOWPAYMENTS_API_KEY = "QPK9SYS-99GMYAK-GP5ZKSB-85SJYQF"
 NOWPAYMENTS_IPN_SECRET = " +Wbv...X+DY "
 ADMIN_ID = 6180917233
-BASE_URL = "https://telebot-13ql.onrender.com"
+BASE_URL = "https://tk-bot-yd7p.onrender.com"
 PORT = int(os.getenv("PORT", "10000"))
 
 API_TELE = f"https://api.telegram.org/bot{BOT_TOKEN}"
@@ -35,16 +35,16 @@ def init_db():
     cur = c.cursor()
     cur.execute("CREATE TABLE IF NOT EXISTS users(telegram_id INTEGER PRIMARY KEY, lang TEXT)")
     cur.execute("""CREATE TABLE IF NOT EXISTS orders(
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        telegram_id INTEGER,
-        service_code TEXT,
-        question TEXT,
-        price REAL,
-        status TEXT,
-        pay_currency TEXT,
-        invoice_id TEXT,
-        invoice_url TEXT,
-        created_at INTEGER
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    telegram_id INTEGER,
+    service_code TEXT,
+    question TEXT,
+    price REAL,
+    status TEXT,
+    pay_currency TEXT,
+    invoice_id TEXT,
+    invoice_url TEXT,
+    created_at INTEGER
     )""")
     c.commit()
     c.close()
@@ -248,7 +248,7 @@ def ipn():
         conn.close()
     return jsonify({"ok":True})
 
-if __name__=="__main__":
+if __name__ == "__main__":
     try:
         requests.post(f"{API_TELE}/setWebhook", json={"url":f"{BASE_URL}/telegram_webhook"}, timeout=10)
     except Exception:
